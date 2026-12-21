@@ -1,0 +1,66 @@
+{
+  "nodes": [
+    {
+      "id": "page-1-d0d9391c",
+      "type": "link",
+      "url": "file:///opt/projects/oss-launch/src/renderer/start.html",
+      "x": 0,
+      "y": 140,
+      "width": 800,
+      "height": 700
+    },
+    {
+      "id": "page-2-7879db64",
+      "type": "link",
+      "url": "https://en.wikipedia.org/wiki/Rabbit",
+      "x": 848,
+      "y": 0,
+      "width": 640,
+      "height": 812
+    },
+    {
+      "id": "page-3-3c57707b",
+      "type": "link",
+      "url": "https://news.ycombinator.com/",
+      "x": 2224,
+      "y": 40,
+      "width": 560,
+      "height": 420
+    },
+    {
+      "id": "page-4-a380e26e",
+      "type": "link",
+      "url": "https://developer.mozilla.org/en-US/",
+      "x": 2224,
+      "y": 500,
+      "width": 560,
+      "height": 420
+    },
+    {
+      "id": "page-6-00555bbd",
+      "type": "link",
+      "url": "https://en.wikipedia.org/wiki/European_rabbit",
+      "x": 1536,
+      "y": 0,
+      "width": 640,
+      "height": 604
+    }
+  ],
+  "edges": [],
+  "warren": {
+    "format": 1,
+    "viewport": {
+      "x": 72,
+      "y": 208,
+      "zoom": 0.46551724137931033
+    },
+    "selectedId": "page-2-7879db64",
+    "titles": {
+      "page-1-d0d9391c": "Warren — start here",
+      "page-2-7879db64": "Rabbit - Wikipedia",
+      "page-3-3c57707b": "Hacker News",
+      "page-4-a380e26e": "MDN Web Docs",
+      "page-6-00555bbd": "European rabbit - Wikipedia"
+    }
+  }
+}

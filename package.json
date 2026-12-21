@@ -1,0 +1,28 @@
+{
+  "name": "warren",
+  "productName": "Warren",
+  "version": "0.1.0",
+  "description": "Warren \u2014 a browser for going down rabbit holes. Live web pages live on an infinite canvas instead of tabs.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/start.js",
+    "start:headless": "xvfb-run -a -s \"-screen 0 1600x1000x24\" node scripts/start.js",
+    "test": "node --test test/*.test.js",
+    "e2e": "bash scripts/e2e.sh"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "author": "Sanath",
+  "keywords": [
+    "electron",
+    "browser",
+    "canvas",
+    "infinite-canvas",
+    "json-canvas",
+    "rabbit-hole",
+    "tabs"
+  ]
+}

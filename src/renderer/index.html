@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; font-src 'self'; object-src 'none'" />
+    <title>Warren — a browser for going down rabbit holes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header id="toolbar">
+      <div class="brand" title="Warren — a browser for going down rabbit holes">
+        <svg class="logo" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+          <rect x="2.5" y="5" width="14" height="10" rx="2.6" fill="#1a2130" stroke="#f2a33a" stroke-width="1.7" />
+          <rect x="15" y="17.5" width="14.5" height="10" rx="2.6" fill="#1a2130" stroke="#7f8aa3" stroke-width="1.7" />
+          <path d="M11 15.2c0 4.2 4.4 7.3 9.2 7.3" fill="none" stroke="#f2a33a" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="24.8" cy="22.5" r="2.1" fill="#f2a33a" />
+        </svg>
+        <span class="brand-name">Warren</span>
+      </div>
+
+      <form id="open-form" class="open-form" autocomplete="off">
+        <input id="address" type="text" spellcheck="false" placeholder="Paste a link or search — opens beside the selected page  ↵" aria-label="Open a link" />
+        <button type="submit" class="btn btn-accent" id="go-btn">Open</button>
+      </form>
+
+      <div class="toolbar-group">
+        <span id="focus-pill" class="focus-pill" hidden title="You are browsing one page full-window. Press Esc (or the focus button) to return to the canvas.">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" /></svg>
+          Focus mode <kbd>Esc</kbd>
+        </span>
+        <button id="new-btn" class="btn" title="Open the start page on the canvas (N)">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10" /></svg>
+          <span>New page</span>
+        </button>
+
+        <div class="zoom-cluster" role="group" aria-label="Zoom">
+          <button id="zoom-out" class="icon-btn" title="Zoom out (−)">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10" /></svg>
+          </button>
+          <button id="zoom-label" class="zoom-label" title="Reset to 100% (0)">100%</button>
+          <button id="zoom-in" class="icon-btn" title="Zoom in (+)">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10" /></svg>
+          </button>
+          <button id="fit-btn" class="btn btn-ghost btn-fit" title="Fit every page in view (F)">Fit</button>
+        </div>
+
+        <button id="search-btn" class="btn" title="Search across the open pages (Ctrl/⌘ F)">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.2" /><path d="m10.2 10.2 3.3 3.3" /></svg>
+          <span>Search</span>
+        </button>
+        <button id="export-btn" class="btn" title="Export this rabbit hole as a JSON Canvas file">Export</button>
+        <button id="import-btn" class="btn" title="Import a JSON Canvas file">Import</button>
+        <button id="help-btn" class="icon-btn help-btn" title="Keys &amp; shortcuts (?)">?</button>
+      </div>
+    </header>
+
+    <main id="canvas" aria-label="Infinite canvas of open pages">
+      <div id="world"></div>
+
+      <section id="empty" class="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+            <rect x="4" y="8" width="20" height="14" rx="4" stroke="#f2a33a" stroke-width="2" />
+            <rect x="23" y="25" width="21" height="14" rx="4" stroke="#5d667a" stroke-width="2" stroke-dasharray="4 4" />
+            <path d="M14 22c0 6 6 10 12 10" stroke="#f2a33a" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h2>Your canvas is empty</h2>
+        <p>Pages live on an infinite canvas here, not in a tab bar. Open the start page and start digging.</p>
+        <div class="empty-actions">
+          <button id="empty-new" class="btn btn-accent">Open the start page</button>
+          <button id="empty-import" class="btn">Import a JSON Canvas</button>
+        </div>
+      </section>
+
+      <div id="hint" class="hint" aria-hidden="true">
+        <span><kbd>Alt</kbd>/<kbd>⌥</kbd>-click a link → opens beside its source</span>
+        <span class="sep">·</span>
+        <span>drag background to pan</span>
+        <span class="sep">·</span>
+        <span><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + scroll to zoom</span>
+        <span class="sep">·</span>
+        <span><kbd>Space</kbd> focus page</span>
+      </div>
+
+      <aside id="search" class="search-panel" hidden aria-label="Search across open pages">
+        <div class="search-head">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2" /><path d="m10.2 10.2 3.3 3.3" /></svg>
+          <input id="search-input" type="text" placeholder="Search across the open pages…" spellcheck="false" autocomplete="off" />
+          <button id="search-close" class="icon-btn" title="Close (Esc)">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+          </button>
+        </div>
+        <div id="search-status" class="search-status"></div>
+        <div id="search-results" class="search-results"></div>
+      </aside>
+
+      <section id="help" class="help" hidden aria-label="Keys and shortcuts">
+        <div class="help-head">
+          <h3>Keys &amp; moves</h3>
+          <button id="help-close" class="icon-btn" title="Close (Esc)">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+          </button>
+        </div>
+        <dl class="help-list">
+          <dt><kbd>Alt</kbd>/<kbd>⌥</kbd> + click <span class="or">or</span> <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + click</dt>
+          <dd>Open a link in a new card right beside its source (middle-click works too)</dd>
+          <dt>Click a link</dt>
+          <dd>Browse in the same card</dd>
+          <dt>Drag a title bar</dt>
+          <dd>Move a card · drag its right edge, bottom edge or corner to resize</dd>
+          <dt>Drag empty canvas · scroll</dt>
+          <dd>Pan around the rabbit hole</dd>
+          <dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + scroll · <kbd>+</kbd> <kbd>−</kbd></dt>
+          <dd>Zoom in / out · <kbd>0</kbd> resets to 100% · <kbd>F</kbd> fits every page</dd>
+          <dt><kbd>Space</kbd></dt>
+          <dd>Focus the selected page (normal, full-window browsing) · <kbd>Esc</kbd> returns to the canvas</dd>
+          <dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd></dt>
+          <dd>Search the text of every page open on the canvas</dd>
+          <dt><kbd>N</kbd> · <kbd>Delete</kbd></dt>
+          <dd>New start page · close the selected page</dd>
+        </dl>
+        <p class="help-foot">Export writes a <a href="https://jsoncanvas.org" id="jsoncanvas-link">JSON Canvas</a> file — one <code>.json</code> you can share, commit or drop back in to restore the whole layout.</p>
+      </section>
+
+      <div id="drop-veil" class="drop-veil" hidden><div>Drop the JSON Canvas here to import it</div></div>
+      <div id="toast" class="toast" role="status" hidden></div>
+    </main>
+
+    <input type="file" id="file-input" accept="application/json,.json,.canvas" hidden />
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

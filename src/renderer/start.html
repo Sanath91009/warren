@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Warren — start here</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        src: url('assets/InterVariable.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --font: 'Inter', 'Segoe UI', system-ui, -apple-system, 'DejaVu Sans', sans-serif;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+        --accent: #f2a33a;
+        --accent-hi: #ffc470;
+        --text: #edf0f6;
+        --muted: #9aa3b7;
+        --faint: #6a7490;
+        --line: #252d3e;
+        --card: #131824;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        font-family: var(--font);
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        background:
+          radial-gradient(900px 420px at -8% -12%, rgba(242, 163, 58, 0.16), transparent 60%),
+          radial-gradient(700px 380px at 108% 0%, rgba(86, 130, 255, 0.1), transparent 60%),
+          #0d1017;
+        padding: 27px 38px 24px;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 11px 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(242, 163, 58, 0.38);
+        background: rgba(242, 163, 58, 0.09);
+        color: var(--accent-hi);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .badge i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+      }
+      .tag {
+        color: var(--faint);
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+      h1 {
+        margin: 0 0 9px;
+        font-size: 35px;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+        font-weight: 740;
+        color: #f5f7fb;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .lead {
+        margin: 0 0 16px;
+        max-width: 640px;
+        color: #aeb6c8;
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+      .lead b {
+        color: #e7ebf3;
+        font-weight: 620;
+      }
+      .lead kbd {
+        display: inline-block;
+        padding: 1px 5px;
+        border-radius: 5px;
+        border: 1px solid #39445c;
+        border-bottom-width: 2px;
+        background: #1b2232;
+        color: #dde3ef;
+        font-family: var(--font);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 17px;
+      }
+      .step {
+        display: flex;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: rgba(19, 24, 36, 0.78);
+      }
+      .step .n {
+        flex: 0 0 22px;
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(242, 163, 58, 0.14);
+        border: 1px solid rgba(242, 163, 58, 0.32);
+        color: var(--accent-hi);
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .step strong {
+        display: block;
+        font-size: 12px;
+        font-weight: 640;
+        color: #eef1f7;
+        letter-spacing: -0.005em;
+      }
+      .step span {
+        display: block;
+        margin-top: 2px;
+        font-size: 11px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .section-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 9px;
+        color: var(--muted);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .section-label .how {
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        font-size: 11px;
+        color: var(--faint);
+      }
+      .section-label .how b {
+        color: #cbd2e1;
+        font-weight: 600;
+      }
+
+      .links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .link {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 9px 12px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        transition: border-color 0.14s, background 0.14s, transform 0.1s, box-shadow 0.14s;
+      }
+      .link:hover {
+        border-color: rgba(242, 163, 58, 0.65);
+        background: #171d2c;
+        box-shadow: 0 8px 26px -12px rgba(0, 0, 0, 0.7);
+        transform: translateY(-1px);
+      }
+      .link:active {
+        transform: translateY(0);
+      }
+      .link .mark {
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 760;
+        color: #0f1117;
+        background: var(--tint, #f2a33a);
+        letter-spacing: -0.02em;
+      }
+      .link .body {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .link .name {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 630;
+        color: #f0f3f8;
+        letter-spacing: -0.008em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .link .blurb {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .link .arrow {
+        flex: 0 0 auto;
+        color: var(--faint);
+        font-size: 14px;
+        transition: color 0.14s, transform 0.14s;
+      }
+      .link:hover .arrow {
+        color: var(--accent);
+        transform: translateX(2px);
+      }
+
+      .foot {
+        margin-top: 15px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(37, 45, 62, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--faint);
+        font-size: 11px;
+      }
+      .foot b {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .foot .keys {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        white-space: nowrap;
+        color: #7d879e;
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2a3245;
+        border-radius: 8px;
+        border: 2px solid #0d1017;
+      }
+      @media (max-width: 660px) {
+        body {
+          padding: 22px 20px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .links {
+          grid-template-columns: 1fr;
+        }
+        .foot {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span class="badge"><i></i> Warren · start here</span>
+      <span class="tag">a browser for going down rabbit holes</span>
+    </div>
+
+    <h1>Your rabbit hole,<br />on <em>one canvas.</em></h1>
+
+    <p class="lead">
+      This page is a live card, not a tab. A normal click follows a link right here. Hold
+      <kbd>Alt</kbd> (<kbd>⌥</kbd> on Mac) or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> and click — or middle-click — and the link opens in a
+      <b>new card right beside this one</b>. Keep going, zoom out, and the whole warren is in front of you.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <div>
+          <strong>Open links beside their source</strong>
+          <span><kbd>Alt</kbd>/<kbd>⌥</kbd> + click, <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + click, or middle-click a link.</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <div>
+          <strong>Move &amp; resize any page</strong>
+          <span>Drag a card's title bar to move it; drag an edge or the corner to resize.</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <div>
+          <strong>Focus, zoom out, share</strong>
+          <span>Click a title bar then <kbd>Space</kbd> to focus · <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+scroll to zoom · Export to JSON.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">
+      <span>Start digging</span>
+      <span class="how"><b>Click</b> = browse in this card · <b>Alt/⌥-click</b> = open a new card beside it</span>
+    </div>
+
+    <div class="links">
+      <a class="link" href="https://en.wikipedia.org/wiki/Rabbit">
+        <span class="mark" style="--tint: #f2a33a">R</span>
+        <span class="body">
+          <span class="name">Rabbit — Wikipedia</span>
+          <span class="blurb">The animal the warren is named after</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://en.wikipedia.org/wiki/Rabbit_hole">
+        <span class="mark" style="--tint: #e8c35a">↓</span>
+        <span class="body">
+          <span class="name">Rabbit hole — Wikipedia</span>
+          <span class="blurb">Alice, 1865, and how the metaphor stuck</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://news.ycombinator.com/">
+        <span class="mark" style="--tint: #ff7b3a">Y</span>
+        <span class="body">
+          <span class="name">Hacker News</span>
+          <span class="blurb">The front page of the nerd internet</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://developer.mozilla.org/en-US/">
+        <span class="mark" style="--tint: #6fb1ff">M</span>
+        <span class="body">
+          <span class="name">MDN Web Docs</span>
+          <span class="blurb">How the web is built</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://www.gutenberg.org/">
+        <span class="mark" style="--tint: #8bd49c">G</span>
+        <span class="body">
+          <span class="name">Project Gutenberg</span>
+          <span class="blurb">70,000+ free classic books</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://xkcd.com/">
+        <span class="mark" style="--tint: #c9a7ff">x</span>
+        <span class="body">
+          <span class="name">xkcd</span>
+          <span class="blurb">A webcomic of romance, sarcasm, math &amp; language</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="foot">
+      <span>Everything you open stays on this canvas — <b>Export</b> turns the whole rabbit hole into one shareable JSON file.</span>
+      <span class="keys">Space focus · Esc canvas · F fit · Ctrl/⌘ F search</span>
+    </div>
+  </body>
+</html>

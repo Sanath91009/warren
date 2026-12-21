@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-21T06:21:08.796Z",
+  "mode": "restore",
+  "pass": true,
+  "checks": [
+    "relaunch restores all 5 pages from the autosaved session",
+    "relaunch restores every page URL and integer position/size",
+    "relaunch restores the saved viewport"
+  ],
+  "screenshots": [
+    "/opt/projects/oss-launch/reports/screenshots/09-session-restored-after-relaunch.png"
+  ],
+  "error": null
+}
